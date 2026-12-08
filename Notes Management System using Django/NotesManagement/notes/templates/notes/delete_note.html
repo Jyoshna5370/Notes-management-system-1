@@ -1,0 +1,30 @@
+
+
+{% extends 'notes/base.html' %}
+
+{% block content %}
+
+<div class="card">
+    <h1>Delete Note</h1>
+
+    <p>
+        Are you sure you want to delete
+        <strong>{{ note.title }}</strong>?
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <button type="submit" class="delete">
+            Confirm Delete
+        </button>
+    </form>
+
+    <br>
+
+    <a class="btn" href="{% url category %}">
+        Cancel
+    </a>
+</div>
+
+{% endblock %}

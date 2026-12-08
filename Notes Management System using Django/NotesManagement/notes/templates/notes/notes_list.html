@@ -1,0 +1,78 @@
+
+{% extends 'notes/base.html' %}
+
+{% block content %}
+
+<div class="card">
+    <h1>{{ category }} Notes</h1>
+
+    {% if category == 'Django' %}
+        <a class="btn" href="{% url 'add_django' %}">
+            Add Django Note
+        </a>
+    {% elif category == 'SQL' %}
+        <a class="btn" href="{% url 'add_sql' %}">
+            Add SQL Note
+        </a>
+    {% elif category == 'Python' %}
+        <a class="btn" href="{% url 'add_python' %}">
+            Add Python Note
+        </a>
+    {% endif %}
+</div>
+
+{% for note in notes %}
+
+<div class="card">
+    <h2>{{ note.title }}</h2>
+
+    <p>{{ note.content|linebreaks }}</p>
+
+    <small>Created: {{ note.created_at }}</small>
+
+    <br><br>
+
+    {% if category == 'Django' %}
+        <a class="btn edit"
+           href="{% url 'edit_django' note.id %}">
+            Edit
+        </a>
+
+        <a class="btn delete"
+           href="{% url 'delete_django' note.id %}">
+            Delete
+        </a>
+
+    {% elif category == 'SQL' %}
+        <a class="btn edit"
+           href="{% url 'edit_sql' note.id %}">
+            Edit
+        </a>
+
+        <a class="btn delete"
+           href="{% url 'delete_sql' note.id %}">
+            Delete
+        </a>
+
+    {% elif category == 'Python' %}
+        <a class="btn edit"
+           href="{% url 'edit_python' note.id %}">
+            Edit
+        </a>
+
+        <a class="btn delete"
+           href="{% url 'delete_python' note.id %}">
+            Delete
+        </a>
+    {% endif %}
+</div>
+
+{% empty %}
+
+<div class="card">
+    <p>No notes available. Add your first note!</p>
+</div>
+
+{% endfor %}
+
+{% endblock %}

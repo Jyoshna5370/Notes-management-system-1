@@ -1,0 +1,26 @@
+
+{% extends 'notes/base.html' %}
+
+{% block content %}
+
+<div class="card">
+    <h1>{{ action }} {{ category }} Note</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">
+            {{ action }} Note
+        </button>
+    </form>
+
+    <br>
+
+    <a href="{% url category|lower|add:'_notes' %}">
+        Back to Notes
+    </a>
+</div>
+
+{% endblock %}

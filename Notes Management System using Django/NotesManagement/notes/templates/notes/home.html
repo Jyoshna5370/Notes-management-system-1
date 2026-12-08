@@ -1,0 +1,39 @@
+
+{% extends 'notes/base.html' %}
+
+{% block content %}
+
+<div class="card" style="text-align:center;">
+    <h1>Hello, Welcome to my page!</h1>
+
+    <p>Welcome to my Notes Management System.</p>
+
+    <p>
+        Here you can create, view, update and delete
+        your Django, SQL and Python notes.
+    </p>
+</div>
+
+<div class="card">
+    <h2>Choose your notes</h2>
+
+    <p>
+        <a class="btn" href="{% url 'django_notes' %}">
+            Django Notes
+        </a>
+    </p>
+
+    <p>
+        <a class="btn" href="{% url 'sql_notes' %}">
+            SQL Notes
+        </a>
+    </p>
+
+    <p>
+        <a class="btn" href="{% url 'python_notes' %}">
+            Python Notes
+        </a>
+    </p>
+</div>
+
+{% endblock %}
